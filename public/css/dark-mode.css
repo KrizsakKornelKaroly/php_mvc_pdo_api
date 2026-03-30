@@ -1,0 +1,93 @@
+/* ===================================================
+   Dark Mode — minor tweaks on top of Bootstrap 5.3
+   data-bs-theme="dark" does the heavy lifting
+   =================================================== */
+
+/* ---------- Layout: sticky footer ---------- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #1a1d21 !important;
+}
+
+.page-wrapper {
+    flex: 1 0 auto;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: #212529 !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* ---------- Main content area ---------- */
+.content-container {
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
+}
+
+/* ---------- Main element inside content ---------- */
+main {
+    margin-top: 0.5rem;
+}
+
+main h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    margin-top: 0.5rem;
+}
+
+.card-header {
+    background-color: #2b3035 !important;
+    padding: 1.25rem 1.5rem;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* ---------- Tables ---------- */
+.table th,
+.table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+}
+
+.table-dark thead th {
+    background-color: #2b3035;
+}
+
+.table-bordered > :not(caption) > * > * {
+    border-color: #3a3f44;
+}
+
+/* ---------- Form spacing ---------- */
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    padding: 0.65rem 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    padding: 0.5rem 1.1rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    flex-shrink: 0;
+    background-color: #212529 !important;
+    padding: 1.75rem 0;
+}
+
+footer p {
+    font-size: 0.85rem;
+}

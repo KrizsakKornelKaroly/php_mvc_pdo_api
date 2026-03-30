@@ -31,4 +31,14 @@ class Database
             die("Hiba az adatbázis elérése közben! (Hibakód: " . $e->getCode() . ")");
         }
     }
+
+    public function query($sql)
+    {
+        return $this->pdo->query($sql);
+    }
+
+    public function prepare($sql)
+    {
+        return $this->pdo->prepare($sql);
+    }
 }

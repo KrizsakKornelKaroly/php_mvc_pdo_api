@@ -1,40 +1,83 @@
 <?php
 
+    require_once(__DIR__ . '/../models/User.php');
+    require_once(__DIR__ . '/BaseController.php');
 
-    require_once(__DIR__.'/../models/User.php');
+    class UserController extends BaseController {
 
-    class UserController{
         private $userModel;
+        private $redirectPath = '/php_mvc_pdo_api/public/users';
 
-        public function __construct() {
-            //user model példányosítása
+        public function __construct()
+        {
+            // user modell példányosítása
             $this->userModel = new User();
         }
 
-        
-        //felh. listázása
-        public function index(){}
+        // felhasználók listázása
+        public function index(){
+                $users = $this->userModel->all();
+                $this->render('users', 'index', $users);
+        }
 
-        //egy felh. megjelenítése
-        public function show($id){}
+        // egy felhasználó listázása
+        public function show($id){
+                $user = $this->userModel->find($id);
+                $this->render('users', 'show', $user);  
+        }
 
-        //új felh. űrlap
-        public function create(){}
+        // új felhasználó űrlap
+        public function create(){
+            $this->render('users', 'create'); 
+        } 
 
-        //új felh. hozzáadása
-        public function store(){}
+        // új felhasználó hozzáadása
+        public function store(){
+            $data = [
+                'name' => $_POST['name'],
+                'email' => $_POST['email'],
+                'password' => sha1($_POST['password'])
+            ];
+            // validáció, hibakezelés, stb. itt jöhetne
+            $this->userModel->create($data);
+            $this->redirect($this->redirectPath);       
+        }
 
-        //felh. módosítása űrlap
-        public function edit($id){}
+        // felhasználó módosítása űrlap
+        public function edit($id){
+            $user = $this->userModel->find($id);
+            $this->render('users', 'edit', $user);
+        }
 
-        //felh. módosítása
-        public function update($id){}
+        // felhasználó módosítása
+        public function update($id){
+            if($_POST['password'] !== $_POST['passwordAgain']){
+                // jelszavak nem egyeznek, hibaüzenet megjelenítése, stb.
+                $this->redirect($this->redirectPath . '/edit/' . $id);
+                return;
+            }
 
-        //felh. törlése űrlap
-        public function delete($id){}
+            $data = [
+                'name' => $_POST['name'],
+                'email' => $_POST['email'],
+                'password' => sha1($_POST['password'])
+            ];
+            // validáció, hibakezelés, stb. itt jöhetne
+            $this->userModel->update($id, $data);
+            $this->redirect($this->redirectPath);
+        }
 
-        //felh. törlése
-        public function destroy($id){}
+        // felhasználó törlése űrlap
+        public function delete($id){
+            $user = $this->userModel->find($id);
+            $this->render('users', 'delete', $user);
+        }
+
+        // felhasználó törlése
+        public function destroy($id){
+            $this->userModel->delete($id);
+            $this->redirect($this->redirectPath);
+        }
 
     }
 
